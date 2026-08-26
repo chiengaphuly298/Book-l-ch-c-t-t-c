@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: atelier-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atelier
+      POSTGRES_USER: atelier
+      POSTGRES_PASSWORD: atelier_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - atelier_pgdata:/var/lib/postgresql/data
+
+volumes:
+  atelier_pgdata:

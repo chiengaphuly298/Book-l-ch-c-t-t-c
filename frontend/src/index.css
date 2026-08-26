@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --color-ink: #111111;
+  --color-ink-soft: #1b1a18;
+  --color-ivory: #fff8dc;
+  --color-canvas: #f7f3eb;
+  --color-canvas-deep: #eee8da;
+  --color-brass: #d4af37;
+  --color-brass-soft: #edd98d;
+  --color-muted: #7e776d;
+  --color-line: #d8d0bd;
+  --color-success: #31725a;
+  --color-warning: #9a6a24;
+  --color-danger: #9d4b43;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --shadow-lift: 0 18px 55px rgba(17, 17, 17, 0.14);
+  --shadow-float: 0 24px 80px rgba(17, 17, 17, 0.2);
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :root {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    background: var(--color-canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .text-eyebrow {
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .text-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
+
+  .text-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 4.4rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+  }
+
+  .hairline {
+    border: 1px solid var(--color-line);
+  }
+
+  .hairline-dark {
+    border: 1px solid rgba(255, 248, 220, 0.18);
+  }
+
+  .surface-grid {
+    background-image: linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+  }
+}
+
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility crosshatch {
+  background-image: repeating-linear-gradient(45deg, rgba(17, 17, 17, 0.06) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(17, 17, 17, 0.06) 0 1px, transparent 1px 6px);
+}
+
+@utility tap-target {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+/* Tailwind utilities should be able to beat these defaults; keep custom styles layered above. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  p {
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
